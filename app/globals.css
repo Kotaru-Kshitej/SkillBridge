@@ -14,8 +14,165 @@ html, body {
 
 /* Better focus outlines */
 :is(button, a, input, textarea, select):focus-visible {
-  outline: 2px solid theme('colors.blue.500');
+  outline: 2px solid #3b82f6;
   outline-offset: 2px;
+}
+
+/* Resume preview styles */
+.resume-preview {
+  font-family: 'Georgia', serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+.resume-preview h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #1f2937;
+  border-bottom: 2px solid #3b82f6;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.resume-preview h2 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #374151;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.resume-preview h3 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #4b5563;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.resume-preview ul {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.resume-preview li {
+  margin-bottom: 0.25rem;
+}
+
+.resume-preview .contact-info {
+  background: #f3f4f6;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.resume-preview .section {
+  margin-bottom: 1.5rem;
+}
+
+.resume-preview .job-title {
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.resume-preview .company {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.resume-preview .date {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+/* Modern resume style */
+.resume-modern {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  color: #1f2937;
+}
+
+.resume-modern h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.resume-modern h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #3b82f6;
+  border-bottom: 3px solid #3b82f6;
+  padding-bottom: 0.25rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.resume-modern h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #374151;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.resume-modern .contact-info {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  margin-bottom: 2rem;
+}
+
+.resume-modern .skill-tag {
+  display: inline-block;
+  background: #e0e7ff;
+  color: #3730a3;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin: 0.125rem;
+}
+
+/* Classic resume style */
+.resume-classic {
+  font-family: 'Times New Roman', serif;
+  line-height: 1.4;
+  color: #000;
+}
+
+.resume-classic h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+.resume-classic h2 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-bottom: 1px solid #000;
+  padding-bottom: 0.25rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.resume-classic h3 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.resume-classic .contact-info {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
 }
 
 

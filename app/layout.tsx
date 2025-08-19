@@ -2,8 +2,8 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SkillBridge",
-  description: "Generate resumes and get job guidance",
+  title: "SkillBridge - AI-Powered Career Tools",
+  description: "Generate professional resumes and get personalized job guidance to accelerate your career growth.",
 };
 
 export default function RootLayout({
@@ -13,8 +13,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-gray-50 text-gray-900 antialiased">
-        <div className="container mx-auto p-4 md:p-8 max-w-3xl">{children}</div>
+      <body className="antialiased">
+        {children}
       </body>
     </html>
   );
