@@ -8,6 +8,10 @@ type ResumeRequest = {
   skills: string;
   job_type: string;
   job_description: string;
+  contact: string;
+  experience: string;
+  education: string;
+  projects: string;
 };
 
 type ResumeResponse = {
@@ -16,6 +20,9 @@ type ResumeResponse = {
   skillSuggestions: string;
   jobRecommendations: string;
   hasAI: boolean;
+  needsMoreInfo?: boolean;
+  missingInfo?: string[];
+  message?: string;
 };
 
 export default function ResumeForm() {
@@ -23,7 +30,11 @@ export default function ResumeForm() {
     name: "", 
     skills: "", 
     job_type: "Software Engineer",
-    job_description: ""
+    job_description: "",
+    contact: "",
+    experience: "",
+    education: "",
+    projects: ""
   });
   const [resumeData, setResumeData] = useState<ResumeResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -52,10 +63,11 @@ export default function ResumeForm() {
   return (
     <div className="space-y-6">
       <form onSubmit={onSubmit} className="space-y-6">
+        {/* Basic Information */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-              Full Name
+              Full Name *
             </label>
             <input 
               id="name" 
@@ -69,7 +81,7 @@ export default function ResumeForm() {
           </div>
           <div>
             <label htmlFor="job_type" className="block text-sm font-medium text-gray-700 mb-2">
-              Job Type
+              Job Type *
             </label>
             <select 
               id="job_type" 
@@ -91,10 +103,29 @@ export default function ResumeForm() {
             </select>
           </div>
         </div>
+
+        {/* Contact Information */}
+        <div>
+          <label htmlFor="contact" className="block text-sm font-medium text-gray-700 mb-2">
+            Contact Information *
+          </label>
+          <textarea 
+            id="contact" 
+            name="contact" 
+            value={form.contact} 
+            onChange={handleChange} 
+            required 
+            rows={2} 
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none" 
+            placeholder="Email: john.doe@email.com&#10;Phone: (123) 456-7890&#10;LinkedIn: linkedin.com/in/johndoe" 
+          />
+          <p className="text-xs text-gray-500 mt-1">Include email, phone, and LinkedIn profile</p>
+        </div>
         
+        {/* Skills */}
         <div>
           <label htmlFor="skills" className="block text-sm font-medium text-gray-700 mb-2">
-            Skills & Technologies
+            Skills & Technologies *
           </label>
           <textarea 
             id="skills" 
@@ -109,6 +140,61 @@ export default function ResumeForm() {
           <p className="text-xs text-gray-500 mt-1">Separate skills with commas or new lines</p>
         </div>
 
+        {/* Work Experience */}
+        <div>
+          <label htmlFor="experience" className="block text-sm font-medium text-gray-700 mb-2">
+            Work Experience *
+          </label>
+          <textarea 
+            id="experience" 
+            name="experience" 
+            value={form.experience} 
+            onChange={handleChange} 
+            required 
+            rows={4} 
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none" 
+            placeholder="Software Engineer | Acme Corp | 2020-2023&#10;- Developed web applications using React and Node.js&#10;- Led a team of 3 developers on a major project&#10;&#10;Junior Developer | Tech Startup | 2018-2020&#10;- Built responsive websites and mobile apps&#10;- Collaborated with designers and product managers" 
+          />
+          <p className="text-xs text-gray-500 mt-1">Include job titles, companies, dates, and key achievements</p>
+        </div>
+
+        {/* Education */}
+        <div>
+          <label htmlFor="education" className="block text-sm font-medium text-gray-700 mb-2">
+            Education *
+          </label>
+          <textarea 
+            id="education" 
+            name="education" 
+            value={form.education} 
+            onChange={handleChange} 
+            required 
+            rows={3} 
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none" 
+            placeholder="Bachelor of Science in Computer Science | University of California | 2018&#10;GPA: 3.8/4.0&#10;Relevant coursework: Data Structures, Algorithms, Web Development" 
+          />
+          <p className="text-xs text-gray-500 mt-1">Include degree, university, graduation year, and relevant coursework</p>
+        </div>
+
+        {/* Projects */}
+        <div>
+          <label htmlFor="projects" className="block text-sm font-medium text-gray-700 mb-2">
+            Projects & Portfolio *
+          </label>
+          <textarea 
+            id="projects" 
+            name="projects" 
+            value={form.projects} 
+            onChange={handleChange} 
+            required 
+            rows={4} 
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none" 
+            placeholder="E-commerce Platform | React, Node.js, MongoDB&#10;- Built full-stack e-commerce application with user authentication&#10;- Implemented payment processing with Stripe API&#10;&#10;Weather App | React, OpenWeather API&#10;- Created responsive weather application with real-time data&#10;- Deployed to Netlify with 1000+ monthly users" 
+          />
+          <p className="text-xs text-gray-500 mt-1">Include project names, technologies used, and key features</p>
+        </div>
+
+        {/* Job Description */}
         <div>
           <label htmlFor="job_description" className="block text-sm font-medium text-gray-700 mb-2">
             Job Description (Optional)
@@ -134,7 +220,20 @@ export default function ResumeForm() {
         </button>
       </form>
 
-      {resumeData && (
+      {/* Missing Information Alert */}
+      {resumeData?.needsMoreInfo && (
+        <div className="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+          <h3 className="font-medium text-yellow-800 mb-2">⚠️ Additional Information Needed</h3>
+          <p className="text-sm text-yellow-700 mb-3">{resumeData.message}</p>
+          <ul className="list-disc list-inside text-sm text-yellow-700 space-y-1">
+            {resumeData.missingInfo?.map((info, index) => (
+              <li key={index}>{info}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {resumeData && !resumeData.needsMoreInfo && (
         <div className="space-y-6">
           {/* AI Suggestions */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

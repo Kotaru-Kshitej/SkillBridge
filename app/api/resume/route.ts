@@ -7,28 +7,58 @@ type RequestBody = {
   skills?: string;
   job_type?: string;
   job_description?: string;
+  experience?: string;
+  education?: string;
+  contact?: string;
+  projects?: string;
 };
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
-async function generateResumeWithGemini(name: string, skills: string, jobType: string, jobDescription: string) {
+function identifyMissingInfo(name: string, skills: string, jobType: string, jobDescription: string, experience?: string, education?: string, contact?: string, projects?: string) {
+  const missing: string[] = [];
+  
+  if (!contact || contact.trim() === "") {
+    missing.push("Contact information (email, phone, LinkedIn)");
+  }
+  
+  if (!experience || experience.trim() === "") {
+    missing.push("Work experience (previous jobs, roles, achievements)");
+  }
+  
+  if (!education || education.trim() === "") {
+    missing.push("Education background (degree, university, graduation year)");
+  }
+  
+  if (!projects || projects.trim() === "") {
+    missing.push("Projects or portfolio work");
+  }
+  
+  return missing;
+}
+
+async function generateResumeWithGemini(name: string, skills: string, jobType: string, jobDescription: string, experience: string, education: string, contact: string, projects: string) {
   if (!GEMINI_API_KEY) {
     throw new Error("Gemini API key not configured");
   }
 
   const prompt = `Create a professional resume for ${name} applying for a ${jobType} position.
 
+Contact Information: ${contact}
 Skills: ${skills}
 Job Description: ${jobDescription}
+Work Experience: ${experience}
+Education: ${education}
+Projects: ${projects}
 
 Please create a well-structured, professional resume in PLAIN TEXT format (no markdown, no asterisks, no special formatting). Include:
 
-1. A compelling professional summary (2-3 sentences)
-2. Skills section with the provided skills plus relevant technical and soft skills
-3. Professional experience section with 2-3 relevant job experiences (include company names, positions, dates, and bullet points with achievements)
-4. Education section
-5. Projects section (2-3 relevant projects)
-6. Contact information at the top
+1. Contact information at the top
+2. A compelling professional summary (2-3 sentences)
+3. Skills section with the provided skills plus relevant technical and soft skills
+4. Professional experience section using the provided experience
+5. Education section using the provided education
+6. Projects section using the provided projects
 
 Format the resume in clean, professional plain text with clear sections separated by line breaks. Use bullet points with dashes (-) instead of asterisks. Make it specific to the ${jobType} role and incorporate the skills and job description provided.
 
@@ -158,9 +188,24 @@ export async function POST(req: Request) {
     const skills = (body.skills ?? "").trim();
     const jobType = (body.job_type ?? "").trim();
     const jobDescription = (body.job_description ?? "").trim();
+    const experience = (body.experience ?? "").trim();
+    const education = (body.education ?? "").trim();
+    const contact = (body.contact ?? "").trim();
+    const projects = (body.projects ?? "").trim();
 
     if (!name || !skills || !jobType) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+    }
+
+    // Check for missing information
+    const missingInfo = identifyMissingInfo(name, skills, jobType, jobDescription, experience, education, contact, projects);
+    
+    if (missingInfo.length > 0) {
+      return NextResponse.json({ 
+        missingInfo,
+        needsMoreInfo: true,
+        message: "Please provide the following information to generate a complete resume:"
+      });
     }
 
     // Generate template resume
@@ -174,7 +219,7 @@ export async function POST(req: Request) {
     let aiResume = null;
     if (GEMINI_API_KEY) {
       try {
-        aiResume = await generateResumeWithGemini(name, skills, jobType, jobDescription);
+        aiResume = await generateResumeWithGemini(name, skills, jobType, jobDescription, experience, education, contact, projects);
       } catch (error) {
         console.error("AI resume generation failed:", error);
         aiResume = null;
@@ -186,7 +231,8 @@ export async function POST(req: Request) {
       ai: aiResume,
       skillSuggestions,
       jobRecommendations,
-      hasAI: !!GEMINI_API_KEY
+      hasAI: !!GEMINI_API_KEY,
+      needsMoreInfo: false
     });
   } catch (e) {
     console.error("Resume generation error:", e);
